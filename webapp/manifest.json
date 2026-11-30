@@ -121,21 +121,7 @@
           }
         }
       },
-     "card_activityTrend": {
-        "model": "mainModel",
-        "template": "sap.ovp.cards.v4.charts.analytical",
-        "settings": {
-          "title": "Mobile Activity by Date",
-          "subTitle": "SSAM transactions over time",
-          "entitySet": "MobileActivity",
-          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityTrend",
-          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant",
-          "defaultSpan": {
-           
-          }
-        }
-      },
-      "card_createUpdate": {
+       "card_createUpdate": {
         "model": "mainModel",
         "template": "sap.ovp.cards.v4.charts.analytical",
         "settings": {
@@ -143,9 +129,35 @@
           "subTitle": "Distribution of SSAM activities",
           "entitySet": "MobileActivity",
           "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#CreateUpdateSplit",
-          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#CreateUpdateOverview",
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#CreateUpdateOverview"
+        }
+      },
+
+        "card_activityTrend": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.v4.charts.analytical",
+        "settings": {
+          "title": "Mobile Activity by Date",
+          "subTitle": "SSAM transactions over time",
+          "entitySet": "MobileActivity",
+          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityTrend",
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant"
+        }
+      },
+
+       "card_recentActivity": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.v4.table",
+        "settings": {
+          "title": "Recent Mobile Activity",
+          "subTitle": "Latest SSAM transactions",
+          "entitySet": "MobileActivity",
+          "annotationPath": "com.sap.vocabularies.UI.v1.LineItem",
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant",
+          "addODataSelect": true,
           "defaultSpan": {
-           
+           "cols":11,
+           "rows":30
           }
         }
       }
