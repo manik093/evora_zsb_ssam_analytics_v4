@@ -118,17 +118,6 @@
           "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#EntityOverview"
         }
       },
-      "card_createUpdate": {
-        "model": "mainModel",
-        "template": "sap.ovp.cards.v4.charts.analytical",
-        "settings": {
-          "title": "Create vs Update",
-          "subTitle": "Distribution of SSAM activities",
-          "entitySet": "MobileActivity",
-          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#CreateUpdateSplit",
-          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#CreateUpdateOverview"
-        }
-      },
       "card_activityTrend": {
         "model": "mainModel",
         "template": "sap.ovp.cards.v4.charts.analytical",
@@ -138,6 +127,17 @@
           "entitySet": "MobileActivity",
           "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityTrend",
           "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant"
+        }
+      },
+      "card_createUpdate": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.v4.charts.analytical",
+        "settings": {
+          "title": "Create vs Update",
+          "subTitle": "Distribution of SSAM activities",
+          "entitySet": "MobileActivity",
+          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#CreateUpdateSplit",
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#CreateUpdateOverview"
         }
       },
       "card_recentActivity": {
