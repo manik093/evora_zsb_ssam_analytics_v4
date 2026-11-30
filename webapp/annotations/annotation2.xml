@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata4/sap/zsb_ssam_analytics_v4/srvd/sap/zsd_ssam_analytics/0001/$metadata">
+        <edmx:Include Namespace="com.sap.gateway.srvd.zsd_ssam_analytics.v0001"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="local" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotations Target="com.sap.gateway.srvd.zsd_ssam_analytics.v0001.MobileActivityType">
+
+                <!-- Number shown on the right of each list row (also usable as KPI header) -->
+                <Annotation Term="UI.DataPoint" Qualifier="TxnCount">
+                    <Record Type="UI.DataPointType">
+                        <PropertyValue Property="Value" Path="NumberOfMobileTransactions"/>
+                        <PropertyValue Property="Title" String="Transactions"/>
+                    </Record>
+                </Annotation>
+
+                <!-- Fields shown in the "Transactions by Operation" list card -->
+                <Annotation Term="UI.LineItem" Qualifier="TxnByOperation">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="OMDOOperation"/>
+                            <PropertyValue Property="Label" String="Operation"/>
+                        </Record>
+                        <Record Type="UI.DataFieldForAnnotation">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#TxnCount"/>
+                            <PropertyValue Property="Label" String="Transactions"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.LineItem" Qualifier="TxnBarList">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="OMDOModelEntityTypeName"/>
+                            <PropertyValue Property="Label" String="Mobile Entity"/>
+                        </Record>
+                        <Record Type="UI.DataFieldForAnnotation">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#TxnCount"/>
+                            <PropertyValue Property="Label" String="Transactions"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.PresentationVariant" Qualifier="TxnBarListPV">
+                    <Record>
+                        <PropertyValue Property="SortOrder">
+                            <Collection>
+                                <Record Type="Common.SortOrderType">
+                                    <PropertyValue Property="Property" PropertyPath="NumberOfMobileTransactions"/>
+                                    <PropertyValue Property="Descending" Bool="true"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Visualizations">
+                            <Collection>
+                                <AnnotationPath>@UI.LineItem#TxnBarList</AnnotationPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
