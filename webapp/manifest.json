@@ -107,6 +107,54 @@
     "considerAnalyticalParameters": false,
     "globalFilterControlType": "MacroFilterBar",
     "cards": {
+      "card_kpiTotalTransactions": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.v4.charts.analytical",
+        "settings": {
+          "title": "Total Transactions",
+          "subTitle": "All SSAM mobile activity",
+          "entitySet": "MobileActivity",
+          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityByEntity",
+          "dataPointAnnotationPath": "com.sap.vocabularies.UI.v1.DataPoint#TxnCount",
+          "defaultSpan": {
+            "cols": 3,
+            "rows": 1,
+            "showOnlyHeader": true
+          }
+        }
+      },
+      "card_kpiCreated": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.v4.charts.analytical",
+        "settings": {
+          "title": "Created Objects",
+          "subTitle": "Objects created from mobile",
+          "entitySet": "MobileActivity",
+          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityByEntity",
+          "dataPointAnnotationPath": "com.sap.vocabularies.UI.v1.DataPoint#CreatedCount",
+          "defaultSpan": {
+            "cols": 3,
+            "rows": 1,
+            "showOnlyHeader": true
+          }
+        }
+      },
+      "card_kpiUpdated": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.v4.charts.analytical",
+        "settings": {
+          "title": "Updated Objects",
+          "subTitle": "Objects updated from mobile",
+          "entitySet": "MobileActivity",
+          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityByEntity",
+          "dataPointAnnotationPath": "com.sap.vocabularies.UI.v1.DataPoint#UpdatedCount",
+          "defaultSpan": {
+            "cols": 4,
+            "rows": 1,
+            "showOnlyHeader": true
+          }
+        }
+      },
       "card_activityByEntity": {
         "model": "mainModel",
         "template": "sap.ovp.cards.v4.charts.analytical",
@@ -117,24 +165,12 @@
           "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityByEntity",
           "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#EntityOverview",
           "defaultSpan": {
-            "cols":11,
-           "rows":30
+            "cols": 4,
+            "rows": 30
           }
         }
       },
-       "card_createUpdate": {
-        "model": "mainModel",
-        "template": "sap.ovp.cards.v4.charts.analytical",
-        "settings": {
-          "title": "Create vs Update",
-          "subTitle": "Distribution of SSAM activities",
-          "entitySet": "MobileActivity",
-          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#CreateUpdateSplit",
-          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#CreateUpdateOverview"
-        }
-      },
-
-        "card_activityTrend": {
+      "card_activityTrend": {
         "model": "mainModel",
         "template": "sap.ovp.cards.v4.charts.analytical",
         "settings": {
@@ -142,11 +178,46 @@
           "subTitle": "SSAM transactions over time",
           "entitySet": "MobileActivity",
           "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityTrend",
-          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant"
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant",
+          "defaultSpan": {
+            "cols": 4,
+            "rows": 30
+          }
         }
       },
-
-       "card_recentActivity": {
+      "card_createUpdate": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.v4.charts.analytical",
+        "settings": {
+          "title": "Create vs Update",
+          "subTitle": "Distribution of SSAM activities",
+          "entitySet": "MobileActivity",
+          "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#CreateUpdateSplit",
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#CreateUpdateOverview",
+          "defaultSpan": {
+            "cols": 2,
+            "rows": 30
+          }
+        }
+      },
+      "card_activityList": {
+        "model": "mainModel",
+        "template": "sap.ovp.cards.v4.list",
+        "settings": {
+          "title": "Latest Mobile Activities",
+          "subTitle": "By date and operation",
+          "entitySet": "MobileActivity",
+          "listType": "extended",
+          "listFlavor": "standard",
+          "annotationPath": "com.sap.vocabularies.UI.v1.LineItem#ActivityListCard",
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#ActivityListPV",
+          "defaultSpan": {
+            "cols": 3,
+            "rows": 3
+          }
+        }
+      },
+      "card_recentActivity": {
         "model": "mainModel",
         "template": "sap.ovp.cards.v4.table",
         "settings": {
@@ -157,8 +228,8 @@
           "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant",
           "addODataSelect": true,
           "defaultSpan": {
-           "cols":11,
-           "rows":30
+            "cols": 7,
+            "rows": 5
           }
         }
       }

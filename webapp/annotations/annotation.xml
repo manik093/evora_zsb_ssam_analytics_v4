@@ -11,7 +11,125 @@
     </edmx:Reference>
     <edmx:DataServices>
         <Schema Namespace="local" xmlns="http://docs.oasis-open.org/odata/ns/edm">
-          
+
+            <!-- Readable labels (fixes "NumberOfMobileTransa..." in legends and "Name:" in the filter bar) -->
+            <Annotations Target="com.sap.gateway.srvd.zsd_ssam_analytics.v0001.MobileActivityType/NumberOfMobileTransactions">
+                <Annotation Term="Common.Label" String="Transactions"/>
+            </Annotations>
+            <Annotations Target="com.sap.gateway.srvd.zsd_ssam_analytics.v0001.MobileActivityType/NumberOfCreatedObjects">
+                <Annotation Term="Common.Label" String="Created Objects"/>
+            </Annotations>
+            <Annotations Target="com.sap.gateway.srvd.zsd_ssam_analytics.v0001.MobileActivityType/NumberOfUpdatedObjects">
+                <Annotation Term="Common.Label" String="Updated Objects"/>
+            </Annotations>
+            <Annotations Target="com.sap.gateway.srvd.zsd_ssam_analytics.v0001.MobileActivityType/OMDOModelEntityTypeName">
+                <Annotation Term="Common.Label" String="Mobile Entity"/>
+            </Annotations>
+
+            <Annotations Target="com.sap.gateway.srvd.zsd_ssam_analytics.v0001.MobileActivityType">
+
+                <!-- KPI header: total transactions -->
+                <Annotation Term="UI.DataPoint" Qualifier="TxnCount">
+                    <Record Type="UI.DataPointType">
+                        <PropertyValue Property="Title" String="Total Transactions"/>
+                        <PropertyValue Property="Value" Path="NumberOfMobileTransactions"/>
+                        <PropertyValue Property="ValueFormat">
+                            <Record Type="UI.NumberFormat">
+                                <PropertyValue Property="NumberOfFractionalDigits" Int="0"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- KPI header: total created objects -->
+                <Annotation Term="UI.DataPoint" Qualifier="CreatedCount">
+                    <Record Type="UI.DataPointType">
+                        <PropertyValue Property="Title" String="Created Objects"/>
+                        <PropertyValue Property="Value" Path="NumberOfCreatedObjects"/>
+                        <PropertyValue Property="ValueFormat">
+                            <Record Type="UI.NumberFormat">
+                                <PropertyValue Property="NumberOfFractionalDigits" Int="0"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- KPI header: total updated objects -->
+                <Annotation Term="UI.DataPoint" Qualifier="UpdatedCount">
+                    <Record Type="UI.DataPointType">
+                        <PropertyValue Property="Title" String="Updated Objects"/>
+                        <PropertyValue Property="Value" Path="NumberOfUpdatedObjects"/>
+                        <PropertyValue Property="ValueFormat">
+                            <Record Type="UI.NumberFormat">
+                                <PropertyValue Property="NumberOfFractionalDigits" Int="0"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+
+                <!-- Extended list card: right-top value with criticality colour -->
+                <Annotation Term="UI.DataPoint" Qualifier="OperationStatus">
+                    <Record Type="UI.DataPointType">
+                        <PropertyValue Property="Title" String="Operation"/>
+                        <PropertyValue Property="Value" Path="OMDOOperation"/>
+                        <PropertyValue Property="Criticality">
+                            <If>
+                                <Eq>
+                                    <Path>OMDOOperation</Path>
+                                    <String>CREATE</String>
+                                </Eq>
+                                <EnumMember>UI.CriticalityType/Positive</EnumMember>
+                                <EnumMember>UI.CriticalityType/Critical</EnumMember>
+                            </If>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Extended list card layout:
+                     DataFields      = left side  (line 1 title, line 2, line 3)
+                     DataPoints      = right side (line 1 coloured, line 2, line 3) -->
+                <Annotation Term="UI.LineItem" Qualifier="ActivityListCard">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="OMDOModelEntityTypeName"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="MobileUserApplication"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="LastChangeDate"/>
+                        </Record>
+                        <Record Type="UI.DataFieldForAnnotation">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#OperationStatus"/>
+                        </Record>
+                        <Record Type="UI.DataFieldForAnnotation">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#TxnCount"/>
+                        </Record>
+                        <Record Type="UI.DataFieldForAnnotation">
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#CreatedCount"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+                <Annotation Term="UI.PresentationVariant" Qualifier="ActivityListPV">
+                    <Record>
+                        <PropertyValue Property="SortOrder">
+                            <Collection>
+                                <Record Type="Common.SortOrderType">
+                                    <PropertyValue Property="Property" PropertyPath="LastChangeDate"/>
+                                    <PropertyValue Property="Descending" Bool="true"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Visualizations">
+                            <Collection>
+                                <AnnotationPath>@UI.LineItem#ActivityListCard</AnnotationPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
         </Schema>
     </edmx:DataServices>
 </edmx:Edmx>
