@@ -115,8 +115,7 @@
           "subTitle": "SSAM transactions by mobile entity",
           "entitySet": "MobileActivity",
           "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityByEntity",
-          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#EntityOverview",
-          "defaultSpan": { "rows": 22, "cols": 2 }
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#EntityOverview"
         }
       },
       "card_activityTrend": {
@@ -127,8 +126,7 @@
           "subTitle": "SSAM transactions over time",
           "entitySet": "MobileActivity",
           "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#ActivityTrend",
-          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant",
-          "defaultSpan": { "rows": 22, "cols": 2 }
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant"
         }
       },
       "card_createUpdate": {
@@ -139,8 +137,7 @@
           "subTitle": "Distribution of SSAM activities",
           "entitySet": "MobileActivity",
           "chartAnnotationPath": "com.sap.vocabularies.UI.v1.Chart#CreateUpdateSplit",
-          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#CreateUpdateOverview",
-          "defaultSpan": { "rows": 22, "cols": 1 }
+          "presentationAnnotationPath": "com.sap.vocabularies.UI.v1.PresentationVariant#CreateUpdateOverview"
         }
       },
       "card_recentActivity": {
